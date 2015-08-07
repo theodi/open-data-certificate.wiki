@@ -79,3 +79,20 @@ examples of where correctly formed tags is unclear
 <yesno required="required" yes="open data sources" />
 <yesno required="pilot" yes="anonymised" />
 ```
+
+The `requirement` attribute decides what level of certificate the answer is required for in order to achieve it. The system has been a few renames so it's unclear but `required=required` is required in order to achieve a Raw (`basic` internally) certificate. The other options are `pilot`, `standard`, `exemplar` (Expert level).
+
+The `yes` attribute is used on the certificate display page. Take this question:
+
+```
+<question id="thirdPartyOpen" display="This data is created from">
+  <label>Are <em>all</em> sources of this data already published as open data?</label>
+  <yesno required="required" yes="open data sources" />
+</question>
+```
+
+When `@display` is set on the `question` element then it will show up with a heading set to that text
+and if the answer is `yes` then it will put the text of `@yes` under the heading. eg 
+
+**This data is created from:**
+  open data sources
