@@ -64,3 +64,12 @@ which are stored in `app/models`
 **Q: is the entire process detailed above in steps 1,2,3 run as a background task?**
 
 > updates are run manually and then committed. When a file such as `surveys/odc_questionnaire.GB.rb` is updated there is a background task on deploy that checks and runs `bundle exec rake surveyor:build_changed_survey FILE=...` to reread the questionnaire definition into the database.
+
+#Schema Testing
+
+examples of where correctly formed tags is unclear
+```
+<yesno required="required"/>
+<yesno required="required" yes="open data sources" />
+<yesno required="pilot" yes="anonymised" />
+```
