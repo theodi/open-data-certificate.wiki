@@ -80,8 +80,11 @@ examples of where correctly formed tags is unclear
 <yesno required="pilot" yes="anonymised" />
 ```
 
+## <requirement>
+
 The `requirement` attribute decides what level of certificate the answer is required for in order to achieve it. The system has been a few renames so it's unclear but `required=required` is required in order to achieve a Raw (`basic` internally) certificate. The other options are `pilot`, `standard`, `exemplar` (Expert level).
 
+## attributes
 The `yes` attribute is used on the certificate display page. Take this question:
 
 ```
