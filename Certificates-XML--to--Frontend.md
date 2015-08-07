@@ -17,7 +17,19 @@ which are stored in `app/models`
 > Q:these files are then controlled by which controllers?  
 > Q: these models are tested by which tests?  
 
-> Q: **DRY query** - Within the surveys directory there is a transform subdirectory containing another surveyor.xsl file, which is 10 lines longer than prototype/surveyor.xsl  
+Q: **DRY query** - Within the surveys directory there is a transform subdirectory containing another surveyor.xsl file, which is 10 lines longer than prototype/surveyor.xsl
+
+A: **This is half way through a refactor for translations.**
+The `surveyor.xsl` that is in `/prototype` is the original which processes `prototype/translations/certificate.$language_code.xml` and `prototype/jurisdictions/certificate.$COUNTRY_CODE.xml` into the surveyor description file (`surveys/odc_questionnaire.$COUNTRY_CODE.xml`)
+
+The `surveyor.xsl` that is in surveys is my new version that has a few changes and uses the questionnaire xml files in `surveys/definition/questionnaire.general.xml` and `surveys/definition/questionnaire.jurisdiction.$COUNTRY_CODE.xml`.
+
+The reason it's different is the versions in `prototype/` expect the language in the xml to be translated. For example for the Mexican questionnaire `prototype/translations/certificate.es.xml` and `prototype/jurisdictions/certificate.MX.xml` will be in Spanish but should otherwise be identical to `certificate.en.xml`, so when the survey is loaded it stores the text that is in Spanish in the database. This only gives one language option for filling in the questionnaire for Mexico.
+
+In the new version that I'm working on `surveys/definition/questionnaire.general.xml` and `surveys/definition/questionnaire.jurisdiction.MX.xml` would both still be in English and when the xml files are translated to `surveys/odc_questionnaire.MX.xml` it also writes out `surveys/translations/odc.MX.en.xml`, we can then load that into Transifex (the translation tool we are using) so we can get someone to translate it to Spanish. We can then download and get a `surveys/translations/odc.MX.es.xml` and the Mexican questionnaire can be displayed in English and Spanish. Enabling us to understand/debug for example the legal section for Mexico without having to understand Spanish.
+
+The reason it's only partly there is it's being done one country at a time, and it's quite a bit of work to go through the history and get to the point where the translations and xml definition is separated out.
+
 > Q: Within the surveys directory there is development subdirectory, @pezholio has indicated these are used for testing - **should a refactor rename this folder to make this more apparent**  
 > Q: Within the surveys directory there is  translations directory populated with yml, does this take precedence over prototype/translations  
 
