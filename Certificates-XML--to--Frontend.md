@@ -37,7 +37,7 @@ which are stored in `app/models`
 
 > there is a large test suite in the `surveyor` gem, and the unit tests `question_test.rb`, `response_set_test.rb` etc. Things more specific to open data certificates such as the auto certifying is done by `certificate_generator_test.rb` etc. 
 
-** Within the surveys directory there is a transform subdirectory containing another surveyor.xsl file, which is 10 lines longer than prototype/surveyor.xsl**
+**Q: Within the surveys directory there is a transform subdirectory containing another surveyor.xsl file, which is 10 lines longer than prototype/surveyor.xsl**
 
 **A: This is half way through a refactor for translations.**
 
