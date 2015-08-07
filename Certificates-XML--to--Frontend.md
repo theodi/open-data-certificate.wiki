@@ -2,7 +2,7 @@
 
 // these XML files contain artefacts of earlier version of certificates, when the XML was parsed by javascript for the front end
 
-**2: there is a surveyor.xsl in prototype/ : this is a DSL that translates these XML files into `/surveys/odc_questionairre.$COUNTRY_CODE.rb`**
+**2: there is a surveyor.xsl in prototype/ : this is an XSL transform that translates these XML files into `/surveys/odc_questionairre.$COUNTRY_CODE.rb` and `/surveys/translations/odc.$COUNTRY_CODE.en.yml`**
 
 the steps involved in this translation are detailed in `prototype/HOWTO.md`  
 it does this by running a rake task employing example-translation.xlsx? The prototype/HOWTO.md makes reference to the following  
