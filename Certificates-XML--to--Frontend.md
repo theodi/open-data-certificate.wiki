@@ -9,7 +9,15 @@ A: No, the questionnaire is divided into two sections. The general questionnaire
 the steps involved in this translation are detailed in `prototype/HOWTO.md`  
 it does this by running a rake task employing example-translation.xlsx? The prototype/HOWTO.md makes reference to the following  
 `bundle exec rake translations:update TRANSLATIONS=translations.xlsx COUNTRY={country code eg. CZ} LANG={lang code eg. cz}`  
-> Q: there is no translations.xlsx file in that directory, is this correct
+
+Q: there is no translations.xlsx file in that directory, is this correct
+
+A: the translations.xlsx is saved from google docs when a translation has been made. It's 3 columns
+the first is an xpath to the node in the file that needs translating, the second column is the English text and the third column is the translation text.
+
+The rake tasks to update translations in the newer version will be
+`bundle exec rake translations:pull[$COUNTRY_CODE]` to update translations for a country.
+`bundle exec rake surveys/odc_questionnaire.$COUNTRY_CODE.rb` to create the the survey files so the `odc.$COUNTRY_CODE.en.xml` can be created and uploaded to Transifex
 
 **3: the `surveyor` gem parses the `odc_questionairre.$COUNTRY_CODE.rb file`, and loads the survey into the models**
 `Survey`, `SurveySection`, `Question`, `QuestionGroup`,`Answer`, `Dependency`, `DependencyCondition`.  
