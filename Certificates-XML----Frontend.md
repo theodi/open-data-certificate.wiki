@@ -1,0 +1,26 @@
+**1: there are XML files in prototype/jurisdictions**
+
+// these XML files contain artefacts of earlier version of certificates, when the XML was parsed by javascript for the front end
+
+**2: there is a surveyor.xsl in prototype/ : this is a DSL that translates these XML files into `/surveys/odc_questionairre.$COUNTRY_CODE.rb`**
+
+the steps involved in this translation are detailed in `prototype/HOWTO.md`  
+it does this by running a rake task employing example-translation.xlsx? The prototype/HOWTO.md makes reference to the following  
+`bundle exec rake translations:update TRANSLATIONS=translations.xlsx COUNTRY={country code eg. CZ} LANG={lang code eg. cz}`  
+> Q: there is no translations.xlsx file in that directory, is this correct
+
+**3: the `surveyor` gem parses the `odc_questionairre.$COUNTRY_CODE.rb file`, and loads the survey into the models**
+`Survey`, `SurveySection`, `Question`, `QuestionGroup`,`Answer`, `Dependency`, `DependencyCondition`.  
+which are stored in `app/models`
+
+> Q: the `....$COUNTRY_CODE.rb` files are therefore static or likely to be amended if changes are made to any file in the prototype directory  
+> Q:these files are then controlled by which controllers?  
+> Q: these models are tested by which tests?  
+
+> Q: **DRY query** - Within the surveys directory there is a transform subdirectory containing another surveyor.xsl file, which is 10 lines longer than prototype/surveyor.xsl  
+> Q: Within the surveys directory there is development subdirectory, @pezholio has indicated these are used for testing - **should a refactor rename this folder to make this more apparent**  
+> Q: Within the surveys directory there is  translations directory populated with yml, does this take precedence over prototype/translations  
+
+> Q: the main readme, underneath Surveyor Extensions lists all the models as extensions, with the exception of QuestionGroup, should this be updated?  
+
+> Q: is the entire process detailed above in steps 1,2,3 run as a background task?
