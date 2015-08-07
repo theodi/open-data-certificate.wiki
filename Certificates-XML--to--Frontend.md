@@ -1,6 +1,8 @@
 **1: there are XML files in prototype/jurisdictions**
 
-// these XML files contain artefacts of earlier version of certificates, when the XML was parsed by javascript for the front end
+Q: these XML files contain artefacts of earlier version of certificates, when the XML was parsed by javascript for the front end
+
+A: No, the questionnaire is divided into two sections. The general questionnaire (stored in `prototype/translations/certificate.en.xml`) containing the questions for General, Techincal and Social sections and the legal portion (stored in `prototype/jurisdictions/certificate.GB.xml`) for questions relating to copyright and IP ownership that differ by country or legal jurisdiction.
 
 **2: there is a surveyor.xsl in prototype/ : this is an XSL transform that translates these XML files into `/surveys/odc_questionairre.$COUNTRY_CODE.rb` and `/surveys/translations/odc.$COUNTRY_CODE.en.yml`**
 
