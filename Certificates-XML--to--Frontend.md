@@ -1,3 +1,9 @@
+# Referenced ReadMes
+
+prototype/README.md contains information on the markup and ontology of the survey xml files  
+prototype/HOWTO.md how the xml translation magic happens  
+surveys/README.md contains information for running the ODI extended version of surveyor
+
 # File setup
 
 ### 1: there are XML files in prototype/jurisdictions
